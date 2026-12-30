@@ -36,11 +36,10 @@ account you'll use on the new laptop) before relying on it.
 2. Connect the GP3HD tracker and complete calibration in Gazepoint Control
    before running the app (see
    `docs/gazepoints/synthesis/setup-and-calibration.md`).
-3. Run the app with `python -m src.main --task click_static --gui` (see the
+3. Run the app with `python -m src.main --dashboard` (see the
    repo `README.md`).
 
 For the wire protocol this app speaks to Gazepoint Control, see
-[`../gazepoint_api_cheatsheet.md`](../gazepoint_api_cheatsheet.md) and
-[`../HANDOVER_GAZEPOINT.md`](../HANDOVER_GAZEPOINT.md). For the full vendor
+[`../gazepoint_api_cheatsheet.md`](../gazepoint_api_cheatsheet.md). For the full vendor
 manuals this project's docs were distilled from, see
 [`../gazepoints/`](../gazepoints/).

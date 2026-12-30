@@ -1,5 +1,13 @@
 # GazePoint 整合與測試交接文件
 
+> **歷史文件（v0.1，已過時）。** §6 的缺口 A–F 已於 2026-08-31 全部修正並以真機驗證，
+> 測試數量、畫面說明（operator panel）與 session 路徑也已改變。現況請看
+> [`../README.md`](../README.md)、[`ARCHITECTURE.md`](ARCHITECTURE.md) 與
+> [`DATA_SCHEMA.md`](DATA_SCHEMA.md)。
+>
+> *Historical (v0.1): gaps A–F in §6 were all fixed and checked on the real device on
+> 2026-08-31. Kept for the socket smoke test (§4) and the troubleshooting table (§8).*
+
 > 對象：接手 `peds-eye-gaze-assessment` 的助理／RA
 > 目標：把已經打通的 GazePoint GP3HD 接進這個 prototype，並驗證資料正確
 > 版本：對應 repo v0.1（commit `4e7e592`）

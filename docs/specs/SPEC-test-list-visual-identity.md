@@ -1,10 +1,10 @@
 ---
 name: SPEC-test-list-visual-identity
 title: "Test List: a look of our own for the test rows and the right-side buttons (look only, design system unchanged)"
-status: THREE DIRECTIONS BUILT 2026-10-22 for comparison, each committed on its own branch and pushed (testlist-a `c8f7d7b` A Ledger, testlist-b `de497c6` B Record cards, testlist-c `756e55b` C Signal; all on top of `6c4f96f`, not merged); awaiting the doctor's choice (demo 2026-10-23)
+status: ON HOLD 2026-12-30 - the current Compass-style Test List stays and is merged to main; the three directions remain unmerged on testlist-a `c8f7d7b` (A Ledger), testlist-b `de497c6` (B Record cards), testlist-c `756e55b` (C Signal), local and on origin; the choice between them is still open
 created: 2026-10-22
-last_updated: 2026-10-22
-next_step: the user reports the doctor's choice (section 9 Q1); then merge that branch into feature/compass-task-flow (its section 8 Impl log comes with it; expect small conflicts in sections 9/10 of this SPEC and in design_tokens.py CONTRAST_PAIRS), update docs/wireframes/test-list.md to the chosen look (plan step 2), answer Q4, remove the other two worktrees and branches (local + origin)
+last_updated: 2026-12-30
+next_step: none until the doctor / PI chooses a direction (section 9 Q1). Then merge that branch into main (its section 8 Impl log comes with it; expect small conflicts in sections 9/10 of this SPEC and in design_tokens.py CONTRAST_PAIRS), update docs/wireframes/test-list.md, answer Q4. Do not delete the testlist-* branches before that
 related:
   - SPEC-compass-task-flow.md (4A.4: the Test List page, its buttons, enable matrix and keys)
   - SPEC-design-system-phase1.md (tokens, contrast table, H1)
@@ -17,7 +17,7 @@ related:
 
 # SPEC-test-list-visual-identity
 
-**Status: DESIGNED 2026-10-22. Three directions drawn; awaiting the user's choice (section 9). No code changed.**
+**Status: ON HOLD 2026-12-30. Three directions built on their own branches; `main` keeps the current look until one is chosen.**
 
 ## 1. Origin
 
@@ -335,3 +335,4 @@ contrast rows; test updates; the chosen wireframe as `docs/wireframes/test-list.
 
 - **2026-10-22** - User answers: Q1 build all three directions for a side-by-side try in the app (worktrees `testlist-a`, `testlist-b`, `testlist-c` at `11f4006`, one `spec-implementer` each, in parallel); Q2 keep the HEADER band; Q3 C gets all 11 painted glyphs; Q5 radius 4 with 8 px panel padding; Q6 right-aligned Date in all three. Q4 waits for the choice.
 - **2026-10-22** - Plan steps 3-4 done for ALL THREE directions (user's Q1 answer): one `spec-implementer` per direction in hand-made worktrees `.claude/worktrees/testlist-a/-b/-c` (base `11f4006`). Each branch's own section 8 holds its Impl log (main's section 8 stays empty until the chosen branch is merged). Hub review: every diff stays in the Test List files plus CONTRAST_PAIRS rows only (no new token); full pytest per worktree A 4644 / B 4652 / C 4718 passed, each with the 5 known fresh-worktree config-default failures (alpha 0.35 vs 0.22). C: the user added a 5th task glyph for Choice-making (two squares, one filled). The user tried all three; the branches were fast-forwarded to `6c4f96f` (calibration revision 4.9) for the demo, committed (`c8f7d7b`, `de497c6`, `756e55b`) and pushed with feature/compass-task-flow `1520898`. The user shows them to the doctor on 2026-10-23 and then chooses.
+- **2026-12-30** - After the demo the user gave the doctor all the variations; which one is chosen is still open. The Compass-style redesign itself is accepted. User's decision: settle on the current Compass-style version for now, merge `feature/compass-task-flow` into `main`, and keep the three `testlist-*` branches as they are on the remote.

@@ -21,16 +21,20 @@
 
 ## Key design rule: GUI-free core
 
-Everything below the presentation layer has **no Qt import**. This is what makes
-the whole pipeline testable and lets ~80% of development happen with no eye
-tracker (plan risk table). Concretely:
+Everything below the presentation layer works **without Qt** (the one exception,
+`src/inputs/mouse_gaze.py`, reads the OS cursor through Qt when a Mouse test runs). This is what makes
+the whole pipeline testable and lets most development happen with no eye
+tracker. Concretely:
 
 - `src/inputs/` — gaze parsing, replay, dwell logic, switch latch.
-- `src/tasks/` — per-frame trial state machine, four task variants.
-- `src/engine/` — config, feedback interface, calibration, task runner.
-- `src/data/` — schema (dataclasses), streaming recorder, exporter.
+- `src/tasks/` — per-frame trial state machine, five tasks.
+- `src/engine/` — config, feedback interface, calibration, task runner, and the
+  per-subject store (test list, saved configurations, run folders).
+- `src/data/` — schema (dataclasses), streaming recorder, exporter, report metrics.
 
-Only `src/ui/` and `src/app.py` import `PySide6`. Tests never import them.
+The screens are in `src/ui/` and `src/app.py`. Their tests run on Qt's offscreen
+platform, with no display or tracker. `src/ui/dashboard_window.py` is the main
+window; it embeds the run view of `src/app.py` for each test.
 
 ## Time model
 
@@ -39,7 +43,8 @@ pipeline advances a **virtual clock** (frame × 1/fps) and asks
 `ReplayGazeSource.sample_at(elapsed_s)` for the gaze active at that instant — no
 wall clock, no threads → fully reproducible runs and tests.
 
-The live GUI uses a 60 Hz `QTimer` and real `time.time_ns()`, while the
+The live GUI uses a `QTimer` at the tracker's own rate (150 Hz, or 60 on USB 2;
+`app.target_fps` overrides it) and real `time.time_ns()`, while the
 `GazepointClient` reads the socket on a background thread and hands the newest
 sample to the main thread under a lock.
 
@@ -71,7 +76,8 @@ feeds on-target hit-tests to a `DwellSelector`.
 
 - **New task**: subclass `BaseTask`, implement `build_targets()` (and
   `target_position()` if it moves), register it in
-  `engine/task_runner.py:TASK_REGISTRY`, add a `configs/tasks/<id>.yaml`.
+  `engine/task_runner.py:TASK_REGISTRY`, add a `configs/tasks/<id>.yaml`,
+  and its name in `engine/task_info.py`.
 - **New input**: implement something with `latest() -> GazeSample | None` (gaze)
   or feed `SwitchInput.press()` (switch); no engine change needed.
 - **New tracker**: replace `GazepointClient` with any class exposing
