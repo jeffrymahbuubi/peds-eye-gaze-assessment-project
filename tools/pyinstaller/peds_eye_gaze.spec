@@ -7,10 +7,12 @@ app resolves CONFIG_ROOT there when frozen -- ``src/engine/config.py``),
 stamps BUILD_INFO.txt and moves the result into ``compiled/``.
 """
 
+import os
 from pathlib import Path
 
 SPEC_DIR = Path(SPECPATH).resolve()
-REPO_ROOT = SPEC_DIR.parents[1]
+# build_exe.py --source points this at another worktree (demo builds).
+REPO_ROOT = Path(os.environ.get("PEDS_SOURCE_ROOT") or SPEC_DIR.parents[1]).resolve()
 
 APP_NAME = "PedsEyeGaze"
 ICON = REPO_ROOT / "configs" / "assets" / "branding" / "WTMH.ico"
