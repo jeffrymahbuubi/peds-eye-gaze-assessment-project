@@ -1,7 +1,7 @@
 ---
 name: SPEC-hud-hide-toggle
 title: Hide the operator HUD during a task (canvas expands)
-status: complete — implemented, reviewed, live-validated with the real GP3HD, committed as 34d55da
+status: SUPERSEDED (the HUD was removed, SPEC-compass-task-flow.md) — was implemented, reviewed, live-validated with the real GP3HD, committed as 34d55da
 created: 2026-10-02
 last_updated: 2026-10-02
 next_step: none

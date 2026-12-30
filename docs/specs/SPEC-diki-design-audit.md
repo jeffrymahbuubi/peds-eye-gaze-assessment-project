@@ -1,5 +1,7 @@
 # SPEC-diki-design-audit — Colleague Codebase Audit: Task Design & Design System
 
+> **History (2026-12-30).** The side panel (HUD) described here was removed (`SPEC-compass-task-flow.md` 4C.7).
+
 **Status:** audit (S1-S7) complete, documentation only. **Superseded-forward
 note (2026-09-07):** S3's entire `scene_spec()` mechanism — all four tasks,
 not just the `scanning` pilot — has since been implemented, live-validated

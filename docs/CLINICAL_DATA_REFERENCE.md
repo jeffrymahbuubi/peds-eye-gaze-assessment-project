@@ -71,12 +71,12 @@ directly from a REC record.
 | `trial_id`, `task_id` | app-generated | Trial index, task name | Bookkeeping. |
 | `target_x`, `target_y`, `target_radius_px` | app-generated (task config) | Where/how big the target was | Needed to interpret accuracy; not itself a subject measurement. |
 | `t_target_shown_ns` | app event timestamp | Target onset | Baseline for every latency metric below. |
-| `t_first_gaze_on_target_ns` | first frame where `(x,y)` (from `BPOGX/Y`/`FPOGX/Y`) entered the target hitbox | First-fixation time | Input to `time_to_first_fixation_ms` below — a direct analogue of **saccade/fixation latency**, one of the CVI/CP-classifying features cited below. |
+| `t_first_gaze_on_target_ns` | first frame where the pointer (the chosen gaze signal after smoothing, as drawn on screen) entered the target hitbox | First-fixation time | Input to `time_to_first_fixation_ms` below — a direct analogue of **saccade/fixation latency**, one of the CVI/CP-classifying features cited below. |
 | `t_click_ns` | first frame dwell selection triggers | Selection time | Input to `reaction_time_ms`. |
 | `t_end_ns` | app event timestamp | Trial end (hit or timeout) | Bookkeeping. |
 | `is_hit`, `is_timeout` | app logic | Outcome flags | **Selection accuracy** — matches the accuracy metric used in a published longitudinal study of gaze-based AT performance in children with CP (Compass software; see Sources) — this app's `click_grid` task is explicitly modeled on that same software. |
 | `attempts` | app logic (counts off-target selections too) | Selection attempts this trial | A rough proxy for gaze-control precision/impulsivity — not validated against literature here, but directly analogous to "false selection" counts used in AAC-access research. |
-| `reaction_time_ms` | `t_click_ns − t_target_shown_ns` | Time to complete selection | **Reaction time** / **time-on-task** — the other half of the Compass-study accuracy metric above. |
+| `reaction_time_ms` | `t_click_ns − t_target_shown_ns` | Time to complete selection | **Reaction time** / **time-on-task** (not the report's Reaction Time, which is `time_to_first_fixation_ms`; see `DATA_SCHEMA.md`) — the other half of the Compass-study accuracy metric above. |
 | `time_to_first_fixation_ms` | `t_first_gaze_on_target_ns − t_target_shown_ns` | Time to first look at target | Closest analogue in this app's data to **saccade latency**, one of six oculomotor features reaching AUC ≥0.90 in classifying CVI (common in CP) vs. typically-developing children in the 2025 study below. |
 
 ### Choice-making columns (added 2026-10-11)

@@ -52,7 +52,7 @@ sample to the main thread under a lock.
 
 ```
 t_ns = clock()
-pointer = eye.poll(t_ns)          # gaze position (+switch click in switch mode)
+pointer = eye.poll(t_ns)          # smoothed gaze position; a Switch test adds the press here (app.py)
 recorder.record_gaze(sample)
 result = task.update(t_ns, pointer)   # dwell/hit-test, trial state machine
 canvas.set_frame(result...)       # GUI only
@@ -77,8 +77,21 @@ feeds on-target hit-tests to a `DwellSelector`.
 - **New task**: subclass `BaseTask`, implement `build_targets()` (and
   `target_position()` if it moves), register it in
   `engine/task_runner.py:TASK_REGISTRY`, add a `configs/tasks/<id>.yaml`,
-  and its name in `engine/task_info.py`.
+  and its name in `engine/task_info.py`. Then the tables keyed by task id:
+  - always: `_TEMPLATES` and `_SWITCH_STEPS` in `ui/task_instructions.py` (the Start page
+    fails without the first), `TASK_SENTENCES` in `ui/report_format.py` (a missing one is silently blank),
+    and `applies_to` / `excludes` in `ui/settings_registry.py`;
+  - when it applies: `_SIZE_BLOCK_BY_TASK` in `engine/target_size.py` (size not under `target`),
+    `TASKS_WITHOUT_SELECTION` / `TASKS_WITH_GLOW` in `engine/input_choice.py`, `scene_spec()` and the
+    canvas drawing in `ui/canvas*.py`, the per-task branches in `data/report_config.py`,
+    `data/report_cache.py` and `data/report_metrics.py`, new columns in `data/schema.py`, and a replay
+    fixture in `tools/make_replay_fixture.py`.
+
+  To find any other branch, search `src/` for an existing id such as `"scanning"`. Add tests, and update
+  `README.md` and `DATA_SCHEMA.md`. The Add New Test dialog lists registered tasks by itself.
 - **New input**: implement something with `latest() -> GazeSample | None` (gaze)
   or feed `SwitchInput.press()` (switch); no engine change needed.
-- **New tracker**: replace `GazepointClient` with any class exposing
-  `latest()`; coordinates must be normalized (0–1).
+- **New tracker**: `latest()` with coordinates normalized (0–1) is enough for `EyeInput`. The
+  GUI also calls `connect`, `start_streaming`, `stop`, `is_connected`, `is_live`, `device_info`,
+  `drain_raw` and `clear_raw`, and calibration speaks Gazepoint's own protocol; see
+  `inputs/gazepoint_client.py`, and `inputs/no_tracker.py` for a minimal stand-in.

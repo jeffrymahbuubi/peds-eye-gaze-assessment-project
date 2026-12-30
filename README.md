@@ -23,8 +23,7 @@ reliability/validity analysis.
   | Scanning Search | `scanning` | Finds the cued shape among others (Pop-out or Match the sample) |
   | Choice-making | `choice_making` | Hears or reads a prompt and picks one of 8 buttons; the object in the park scene comes alive |
 
-  A new child's Test List starts with the first four; Choice-making is added
-  with **Add New Test**.
+  A new child's Test List starts empty; tests are added with **Add New Test**.
 - **Calibration drawn by the app** (or by Gazepoint Control): 5 or 9 points with
   a picture the child looks at, choice of speed, size, picture and background,
   then an accuracy view.
@@ -175,7 +174,8 @@ migrated.
 
 The Control Address field remembers the last host that connected
 successfully on this machine (`configs/local_state.json`, gitignored — a
-fresh machine defaults to `127.0.0.1`).
+fresh machine defaults to `127.0.0.1`). `--task X --gui` does not use it: it
+connects to `gazepoint.host` in `configs/default.yaml`, the original lab's PC.
 
 ## Test input and scoring
 
@@ -241,7 +241,7 @@ python tools/make_replay_fixture.py --task click_grid        # -> tests/fixtures
 python tools/make_replay_fixture.py --task scanning           # -> tests/fixtures/gaze_replay_scanning.jsonl
 python tools/make_replay_fixture.py --task follow_moving      # -> tests/fixtures/gaze_replay_follow_moving.jsonl
 
-# run a full "calibrate → task → export" loop against the fixture
+# run a whole task against the fixture and export its data (no calibration in a replay)
 python -m src.main --task click_static --replay tests/fixtures/gaze_replay_click_static.jsonl
 
 # → sessions/_system/replay/replay_click_static_REPLAY/{trials.csv, gaze_stream.csv, ...}
@@ -416,17 +416,21 @@ Compass-style redesign.
 
 `analysis/analyze_session.py` reads a session's `trials.csv`/`gaze_stream.csv`
 and prints an RT summary + writes a gaze heatmap (see `docs/DATA_SCHEMA.md`).
+Its reaction time is `reaction_time_ms`, onset to **selection**; the report's
+Reaction Time is onset to the **first gaze entry**. See "Reaction time: two
+definitions" in `docs/DATA_SCHEMA.md` before comparing them.
 
 ## Documentation
 
 | Where | What |
 |---|---|
+| [`AGENTS.md`](AGENTS.md) | Start here if you are an AI agent or a new developer: map, data path, traps |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layers, frame loop, how to add a task or tracker |
 | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) | Every recorded file and field |
 | [`docs/CLINICAL_DATA_REFERENCE.md`](docs/CLINICAL_DATA_REFERENCE.md) | What each measure means clinically |
 | [`docs/hardware/DRIVER_SETUP.md`](docs/hardware/DRIVER_SETUP.md) | Installing the Gazepoint software |
 | [`docs/gazepoints/`](docs/gazepoints/INDEX.md), [`docs/compass/`](docs/compass/INDEX.md) | Vendor manuals of the tracker and of Compass, as reference |
-| [`docs/specs/`](docs/specs/), [`docs/wireframes/`](docs/wireframes/) | Design decisions and screen designs; a SPEC records its own time, so older ones describe screens that have since been replaced |
+| [`docs/specs/`](docs/specs/INDEX.md), [`docs/wireframes/`](docs/wireframes/) | Design decisions and screen designs; the SPEC index says which are current |
 
 ## Status
 

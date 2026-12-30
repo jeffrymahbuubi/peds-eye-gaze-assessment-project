@@ -136,7 +136,7 @@ dropped by a pause is not written (its re-presentation is).
 | `trial_id` | int | 0-based index within the task |
 | `task_id` | str | task identifier |
 | `target_x`, `target_y` | float | target center, normalized |
-| `target_radius_px` | float | hitbox radius |
+| `target_radius_px` | float | radius of the drawn target. The hitbox is this plus `hitbox_margin_px` (`metadata.json`) |
 | `t_target_shown_ns` | int | target onset |
 | `t_first_gaze_on_target_ns` | int\|"" | first gaze inside hitbox |
 | `t_click_ns` | int\|"" | selection time (blank if miss/timeout) |
@@ -145,9 +145,9 @@ dropped by a pause is not written (its re-presentation is).
 | `is_timeout` | 0/1 | timed out |
 | `attempts` | int | selections attempted (off-target switch presses count) |
 | `t_selectable_start_ns` | int\|"" | first moment the target could be selected (equals `t_target_shown_ns` except in `follow_moving`) |
-| `reaction_time_ms` | float\|"" | `t_click - t_target_shown` |
+| `reaction_time_ms` | float\|"" | `t_click - t_target_shown`: onset to **selection**. **Not** the report's Reaction Time, see below |
 | `reaction_time_from_selectable_ms` | float\|"" | `t_click - t_selectable_start` (the meaningful one for `follow_moving`) |
-| `time_to_first_fixation_ms` | float\|"" | `t_first_gaze_on_target - t_target_shown` |
+| `time_to_first_fixation_ms` | float\|"" | `t_first_gaze_on_target - t_target_shown`: onset to the first gaze entry. This is the report's **Reaction Time** |
 | `is_skipped` | 0/1 | the operator skipped the trial: neither a hit nor a timeout (`is_hit` and `is_timeout` are 0, `t_click_ns` blank); `t_end_ns` is when the skip happened |
 | `entries` | int | debounced entries of the gaze into the target's hit area (an exit counts only after the gaze stays off for the dwell `hold_grace_ms`, 120 ms by default); 0 when it never reached it. `time_to_first_fixation_ms` is the time of the first entry |
 | `end_x`, `end_y` | float\|"" | where the target was at `t_end_ns`, canvas-normalized: equal to `target_x`/`target_y` for a static task, the live position for `follow_moving` (whose `target_x`/`target_y` is the start) |
@@ -167,6 +167,18 @@ dropped by a pause is not written (its re-presentation is).
 | `first_icon_looked_at_shape` | str | the shape name of that icon (`first_icon_looked_at_slot` in `field_shapes`); it tells whether the child went straight to the match. Blank as above |
 | `wrong_selections` | int\|"" | Scanning Search in `match_sample` only: how many times the child selected an icon that was not the target during the trial, 0 when none: a completed dwell on it (the test's own dwell threshold) with a Dwell selection, a switch press while the pointer was on it with a Switch selection. Blank in `pop_out` and for the other tasks |
 | `wrong_selection_shapes` | str | the shapes of those wrong selections in the order they happened, joined by `;` (`star;circle`); empty when `wrong_selections` is 0 or blank |
+
+### Reaction time: two definitions
+
+| Measured from target onset to | `trials.csv` | Report |
+|---|---|---|
+| the pointer first entering the target area | `time_to_first_fixation_ms` | **Reaction Time (s)** |
+| the selection | `reaction_time_ms` | **Trial Time (s)** of a selected target |
+
+With a Dwell selection `reaction_time_ms` therefore includes the dwell time (0.8 s by default).
+`analysis/analyze_session.py` and `session_metrics.json` (`mean_reaction_time_ms`) use
+`reaction_time_ms`. Choice-making's own response time counts from the end of the prompt, and Follow the
+Target has no selection, so its `reaction_time_ms` is blank. Name the column when you publish a value.
 
 **Follow the Target rows** (`specs/SPEC-input-selection-and-follow.md` H6, H7, H9): nothing
 is selected, so every trial lasts exactly `task.timeout_ms` ("Trial duration", default 10 s)
@@ -195,7 +207,8 @@ Directly loadable with `pandas.read_csv` or R.
 
 ## gaze_stream.csv
 
-One row per rendered frame.
+One row per new tracker sample seen by the run's loop (a frame with no new sample, or
+with the tracker disconnected, writes none). Every raw device record is in `all_gaze.csv`.
 
 | column | type | meaning |
 |--------|------|---------|

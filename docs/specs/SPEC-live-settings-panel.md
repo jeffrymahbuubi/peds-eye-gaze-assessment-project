@@ -1,5 +1,7 @@
 # SPEC-live-settings-panel — Live Settings & Debug Panel
 
+> **Partly replaced (2026-12-30).** The side panel shown during a run was removed (`SPEC-compass-task-flow.md` 4C.7). The settings and their saving (§10) remain.
+
 **Status:** original scope (§1-§7), §8 (slider+readout widget), and §9
 (regroup OperatorPanel into always-visible "Settings"/"Pacing" boxes) are
 all implemented, live-validated via qt-mcp, and committed+pushed

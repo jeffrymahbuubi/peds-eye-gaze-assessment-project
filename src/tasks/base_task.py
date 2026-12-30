@@ -400,10 +400,9 @@ class BaseTask:
         cheap and deterministic. Default ``{"mode": "single"}`` matches today's rendering
         (one target on an empty field, plus the generic dim ``layout_slots``
         outlines for tasks that set them) so every task not yet ported to a
-        dedicated mode is unaffected. ``scanning`` is the first task to
-        override this (mode ``"icons"`` — see ``ScanningTask.scene_spec``);
-        porting the rest (``"grid"`` for click_grid, ``"moving"`` for
-        follow_moving) is future work, not done here.
+        dedicated mode is unaffected. Tasks with
+        their own drawing override this, e.g. ``ScanningTask.scene_spec`` (mode
+        ``"icons"``) and ``ClickGridTask.scene_spec``.
         """
         return {"mode": "single"}
 

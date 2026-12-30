@@ -1,5 +1,7 @@
 # SPEC-follow-moving-selection — Follow & Click: rejected selections and the reaction-time metric
 
+> **History (2026-12-30).** The selection window described here was removed: Follow the Target selects nothing, see `SPEC-input-selection-and-follow.md`.
+
 **Status: IMPLEMENTED, tested and validated.** §5.1–§5.4 built, plus §6.3 after the user approved it explicitly. Against the user's real run's numbers: `MISS_CLICK` events **33 → 0**, `attempts` **mean 6.33 → 1 on every trial**, outcome **5 hits + 1 timeout → 6 hits**. Confirmed both headlessly (real `FollowMovingTask`, synthetic perfect tracker) and in the running app via qt-mcp. Tests: **176 collected, 175 passed, 1 pre-existing unrelated failure as of this round**; +6 new here, 4 of which were verified to fail with the fix reverted. (The suite has since grown to **181 collected / 180 passed / the same 1 failure** via `SPEC-live-settings-panel.md` §10.6's additions — verified 2026-09-11 evening.) **Not yet committed.**
 
 **Created:** 2026-09-11

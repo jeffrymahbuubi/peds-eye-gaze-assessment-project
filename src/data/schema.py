@@ -195,11 +195,9 @@ class TrialRecord:
     def reaction_time_ms(self) -> float | None:
         """Time from the target appearing to the selection.
 
-        Kept unchanged, and comparable across tasks. Note for follow_moving
-        specifically: its selection window opens at a random offset, so this
-        figure is dominated by that offset rather than by the child --
-        :attr:`reaction_time_from_selectable_ms` is the meaningful one there
-        (SPEC-follow-moving-selection.md S4.2).
+        Not the report's Reaction Time, which is the time to the first gaze entry
+        (``time_to_first_fixation_ms``); see docs/DATA_SCHEMA.md. None for
+        follow_moving, which selects nothing.
         """
         if self.t_click_ns is None:
             return None

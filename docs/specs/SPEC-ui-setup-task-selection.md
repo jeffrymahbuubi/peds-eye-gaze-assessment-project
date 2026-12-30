@@ -1,5 +1,7 @@
 # SPEC-ui-setup-task-selection — Setup & Task-Selection Dashboard
 
+> **Partly replaced (2026-12-30).** The Tasks tab and the old page layout are gone, see `SPEC-compass-task-flow.md` and `INDEX.md`.
+
 **Status:** section lists fully resolved across two feedback rounds, and now
 also **wireframed** (`docs/wireframes/setup.md` + `tasks.md`, rendered HTML
 alongside) — see §8. Committed and pushed to `origin/main` as `1404fde`.
